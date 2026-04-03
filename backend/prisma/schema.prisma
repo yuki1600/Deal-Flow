@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Deal {
+  id               String   @id @default(uuid())
+  companyName      String
+  website          String?
+  stage            String?
+  yearFounded      Int?
+  country          String?
+  theme            String?
+  fundingRequested String?
+  summary          String
+  sourceDocuments  String   // JSON string: array of {name: string, type: string}
+  status           String   @default("Review") // Active, Closed, Review
+  isProcessing     Boolean  @default(false)
+  emailSubject     String?
+  emailFrom        String?
+  emailReceivedAt  DateTime?
+  processedAt      DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([companyName])
+  @@index([theme])
+  @@index([processedAt])
+  @@index([status])
+}

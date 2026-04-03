@@ -1,0 +1,25 @@
+Acme AI Solutions - Series A Pitch Deck
+
+Company Overview:
+Acme AI Solutions is revolutionizing the customer support industry with our autonomous AI agents. Unlike traditional chatbots, our agents can perform complex actions, navigate software interfaces, and resolve issues without human intervention.
+
+Market Opportunity:
+The global customer support software market is projected to reach $50B by 2028. We are targeting the enterprise segment, specifically SaaS companies with high support volume.
+
+Traction:
+- Founded in 2023
+- $2M ARR (Annual Recurring Revenue)
+- 50+ Enterprise Customers including TechCorp and CloudSystems
+- 300% YoY growth
+
+Team:
+Jane Doe (CEO) - Ex-Google AI, Stanford CS
+John Smith (CTO) - Ex-Stripe, MIT
+
+The Ask:
+We are raising $15M Series A to scale our sales team and accelerate product development.
+
+Contact:
+founders@acme.ai
+www.acme.ai
+San Francisco, CA
