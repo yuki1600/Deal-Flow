@@ -7,7 +7,7 @@ A full-stack web application for managing VC/PE deal flow with file uploads, Gma
 - 📁 **File Upload**: Upload PDF, PPTX, DOCX, and TXT files from your computer
 - 🤖 **AI-Powered Extraction**: Automatically extract structured deal data using Azure OpenAI GPT-4o
 - 📊 **Deal Management**: View, search, and manage deals in a comprehensive table
-- 📧 **Gmail Integration**: Coming soon - sync pitch decks directly from your inbox
+- 📧 **Gmail Integration**: Sync pitch decks directly from your inbox using App Passwords
 - 📈 **Export**: Download all deals to Excel format
 - 🔄 **File Conversion**: Automatic conversion of PPTX/DOCX to PDF using LibreOffice
 
@@ -136,11 +136,21 @@ The table displays:
 - **Delete**: Click the trash icon to remove a deal
 - **Export**: Click "Export to Excel" to download all deals as .xlsx
 
-### 4. Search
+### 2. Gmail Sync
+
+1. Click the **"Upload/Sync"** button in the top right.
+2. Prepare your Gmail account:
+    - **Enable IMAP**: Gmail Settings > See all settings > Forwarding and POP/IMAP > Enable IMAP.
+    - **App Password**: [Google Account Security](https://myaccount.google.com/security) > 2-Step Verification > App passwords. Create one for "Mail".
+3. Enter your **Email address** and the **16-character App Password**.
+4. Click **Connect**.
+5. The system will automatically scan for unread emails with PDF, PPTX, or DOCX attachments every 5 seconds.
+
+### 3. Search and Filter
 
 Use the search box to filter deals by:
 - Company name
-- Theme
+- Theme/Category
 - Country
 
 ## API Endpoints
@@ -153,10 +163,11 @@ Use the search box to filter deals by:
 ### Upload
 - `POST /api/uploads` - Upload and process files
 
-### Gmail (Coming Soon)
-- `GET /auth/gmail` - Start OAuth flow
-- `GET /auth/gmail/callback` - OAuth callback
-- `POST /api/gmail/sync` - Sync emails
+### Gmail Sync
+- `GET /api/gmail/status` - Check connection status
+- `POST /api/gmail/connect` - Connect a new account (email + appPassword)
+- `POST /api/gmail/sync` - Force an immediate sync
+- `DELETE /api/gmail/disconnect/:email` - Disconnect an account
 
 ### Health
 - `GET /health` - Check API and LLM status
@@ -174,7 +185,10 @@ Deal Flow/
 │   │   ├── routes/
 │   │   │   ├── deals.ts           # Deal CRUD endpoints
 │   │   │   ├── uploads.ts         # File upload handling
-│   │   │   └── gmail.ts           # Gmail integration (stubbed)
+│   │   │   └── gmail.ts           # Gmail sync endpoints
+│   │   ├── lib/
+│   │   │   ├── gmailSync.ts       # IMAP sync logic
+│   │   │   └── socket.ts          # Real-time updates
 │   │   └── server.ts              # Express app
 │   ├── prisma/
 │   │   └── schema.prisma          # Database schema
@@ -262,7 +276,7 @@ server: { port: 5174 }
 
 ## Future Enhancements
 
-- [ ] Gmail OAuth integration for email sync
+- [x] Gmail IMAP integration with App Passwords
 - [ ] Real-time metrics dashboard
 - [ ] Advanced filtering and sorting
 - [ ] Bulk operations
